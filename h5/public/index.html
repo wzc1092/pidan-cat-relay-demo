@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>pidan · 快装猫箱一号 · 爱心接力</title>
+<style>*{margin:0;border:0;box-sizing:border-box}body{background:#e3e8df;overflow:hidden;font-family:'Noto Sans SC','Microsoft YaHei',sans-serif}main{position:absolute;left:50%;top:50%;width:390px;height:844px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}article{position:absolute;inset:0}article>*{display:block;position:absolute;white-space:nowrap;object-fit:cover;pointer-events:none;line-height:1.38;background:none;padding:0;font:inherit}article button{cursor:pointer;pointer-events:auto;touch-action:manipulation}button:active{opacity:.72;transform:scale(.985)}button:focus-visible{outline:3px solid #f5ae1c}img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}aside{position:absolute;bottom:118px;width:340px;left:25px;color:#fff;background:#132f28;padding:14px;text-align:center;font-size:14px;white-space:normal;box-shadow:0 3px 14px #0002;border-radius:16px;pointer-events:none}nav{position:fixed;bottom:12px;left:12px;display:flex;gap:6px}nav button{border-radius:40px;padding:11px 16px;background:#fff;color:#13352c;cursor:pointer}@media(max-width:660px){nav{display:none}}article input,article video{pointer-events:auto} input{border-bottom:1px solid #a9bcac!important} video{border-radius:18px} article .clip{width:346px;height:238px;left:22px;top:220px;object-fit:cover;background:#102d22}article .pick{left:230px;top:371px;width:124px;height:38px;background:#12362c;color:white;border-radius:22px;pointer-events:auto;text-align:center;line-height:38px;font-size:14px;cursor:pointer}</style>
+<style>nav{left:14px;flex-direction:column}nav button{font:600 14px 'Microsoft YaHei',sans-serif}nav button:hover{background:#ffce49}button:focus-visible{outline-offset:-3px}</style>
+<link rel="stylesheet" href="board.css"><main></main><nav><button onclick="jump(43)">模拟轻碰</button><button onclick="jump(0)">回到首页</button><button onclick="resetDemo()">重置演示</button></nav>
+<script>if(/^\/(nest|story)\//.test(location.pathname))document.write('<base href="/">')</script><script src="界面.js"></script><script src="../../wechat/miniprogram/demo.js"></script><script src="board.js"></script>
+<script>
+
+const bundle=window.pidanAssets
+const asset=name=>bundle?bundle[name]:name
+const root=document.querySelector('main'),online=false,photos=['courtyard','campus','tap','map','water','sesame','roll','milk'].map(n=>asset(n+'.jpg'))
+let store
+try {store=localStorage;store.pidanReady='1'} catch {store={}}
+const sid=store.pidanID||('id-'+Date.now()+'-'+Math.random().toString(36).slice(3));store.pidanID=sid
+let idx=0,k=0,which=0,busy=false,records=JSON.parse(store.pidanV2Records||'[]'),picked='',nickname=store.pidanV2Name||'热心邻居',claims=JSON.parse(store.pidanV2Claims||'{}'),draft='',offset=0
+function resetDemo(){
+ if(online)return msg('重置仅限离线演示')
+ if(!confirm('清除本机这份演示新增的打卡和认领，恢复 15 条示例记录？'))return
+ records=[];claims={};nickname='热心邻居';draft='';picked='';k=0;which=0
+ delete store.pidanV2Records;delete store.pidanV2Claims;delete store.pidanV2Name
+ jump(0)
+}
+function fit(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/390,innerHeight/844))}fit();onresize=fit;
+function msg(s){let a=document.createElement('aside');a.textContent=s;root.appendChild(a);setTimeout(()=>a.remove(),2100)}
+async function api(path,data){const r=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});if(!r.ok)throw Error('连接失败');return r.json()}
+function download(file,name){let a=document.createElement('a');a.href=asset(file);a.download=name;document.body.append(a);a.click();a.remove()}
+function list(j){return records.filter(r=>r.nest===numbers[j]).map(r=>[r.by,new Date(r.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),r.type==='water'?'换水':'清洁',r.note,r.photo||null]).concat(visits[j])}
+function draw(i){
+ idx=i;const sc=screens[i]||{bg:P},a=document.createElement('article');a.dataset.screen=i;a.style.background=sc.bg;
+ const form=(i>=7&&i<=9)||(i>=19&&i<=21),story=i>=16&&i<=18,detail=i>=4&&i<=6,all=i>=29&&i<=31
+ if(detail)k=i-4;if(i>=1&&i<=3)k=i-1;if(form)k=i>=19?i-19:i-7;if(all)k=i-29
+ if(board(i))return
+ let rows=list(k)
+ for(let e of sc.e){
+ let z={...e},s=z.s||'',src=photos[z.i],go=z.go;
+ if(i>=1&&i<=3&&z.y===608&&rows.length>5)s=rows[0][1]+'  ·  '+rows[0][0]+'已'+rows[0][2]
+ if(detail&&s==='全部记录  ›')s='全部 '+rows.length+' 条记录  ›'
+ if((detail&&z.y>=429&&z.y<653)||(all&&z.y>=205&&z.y<715)){
+ let dy=z.y-(detail?429:205),n=Math.floor(dy/(detail?112:102)),y=dy%(detail?112:102),r=rows[n+(all?offset:0)];if(!r)continue
+ if(z.k==='p'){src=typeof r[4]==='number'?photos[r[4]]:r[4];if(!src){z.k='t';s=r[2];z.n=15;z.a='center';z.c=I;z.noPhoto=true}}
+ else if(z.k==='t'){s=y===9?r[0]:y===12?r[1]:y===68?r[3]:r[2]}
+ else if(y===36)z.c=({换水:'#cce6f6',观察:'#ffe0c6',清洁:M,检查:T})[r[2]]||M
+ }
+ if(i===10&&s==='查看新记录')go=22+k
+ if(i>=22&&i<=24&&s==='已记下这次照顾。')s=rows[0][3]
+ if(i>=22&&i<=24&&z.k==='p')src=records.find(r=>r.nest===numbers[k])?.photo||photos[imgs[k]]
+ if(i===36&&z.x===165&&claims[Math.floor((z.y-206)/163)])s=claims[Math.floor((z.y-206)/163)]+' 已认领';if(i>=40&&i<=42&&s==='认领成功'&&claims[i-40]){s=claims[i-40]+' 已认领';z.n=26};if(i===36&&s==='去认领'&&claims[go-37])s='已认领'
+ if(i>=37&&i<=39&&s==='认领任务'&&claims[i-37])s='已认领，查看安排'
+ if(form&&z.k==='p'&&picked)src=picked;
+ let hot=go!=null&&go!==i,edit=form&&[558,592].includes(z.y),node=document.createElement(edit?'input':story&&z.k==='p'?'video':hot?'button':'div');
+ Object.assign(node.style,{left:z.x+'px',top:z.y+'px',width:z.w+'px',height:z.h+'px',borderRadius:(z.r||0)+'px',background:z.k==='r'||z.k==='b'?z.c:'transparent',color:z.k==='b'?(z.c===I?P:I):z.c,fontSize:(z.n||17)+'px',fontWeight:z.f==='m'?450:z.f==='s'?850:700,fontFamily:z.f==='s'?'"Noto Serif SC","SimSun",serif':z.f==='x'?'Arial,sans-serif':'inherit',textAlign:z.a||'center',lineHeight:z.h+'px',overflow:'hidden',textOverflow:'ellipsis'})
+ if(edit){let name=z.y===558;node.value=name?nickname:draft||s;node.placeholder=name?'你的昵称':'写一句留言';node.setAttribute('aria-label',node.placeholder);node.maxLength=name?8:17;node.style.height='30px';node.oninput=()=>{if(name)nickname=node.value;else draft=node.value}}
+ else if(node.tagName==='VIDEO'){node.controls=true;node.playsInline=true;node.muted=true;node.autoplay=!window.captureMode;node.poster=src;node.src=asset('story'+(i-16)+'.mp4')}
+ else if(z.k==='p'){let img=new Image();img.alt=['小区','校园','手机轻碰','猫箱地图','换水','芝麻','花卷','奶盖'][z.i];img.src=src;node.appendChild(img)}
+ else node.textContent=s;
+ if(z.noPhoto)node.style.background=M
+ if(hot){node.dataset.go=go;node.setAttribute('aria-label',s||screens[go].name);node.onclick=()=>jump(go)}
+ a.appendChild(node)
+ }
+ function extra(txt,x,y,w,on){let b=document.createElement('button');b.textContent=txt;Object.assign(b.style,{left:x+'px',top:y+'px',width:w+'px',height:'33px',fontSize:'14px',fontWeight:'bold',background:M,borderRadius:'17px',color:I});b.onclick=on;a.append(b)}
+ if(all&&rows.length>5){extra('上一页',227,155,66,()=>{offset=Math.max(0,offset-5);draw(i)});extra('下一页',298,155,66,()=>{if(offset+5<rows.length)offset+=5;draw(i)})}
+ if(form){extra(picked?'更换照片':'添加照片',244,376,110,()=>{let f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{if(!f.files[0])return;try{let im=await createImageBitmap(f.files[0]),c=document.createElement('canvas'),s=Math.min(640/im.width,640/im.height,1);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);picked=c.toDataURL('image/jpeg',.76);im.close();draw(i)}catch{msg('这张照片无法读取')}};f.click()})}
+ root.replaceChildren(a);if(!window.captureMode)a.animate([{opacity:.5,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:200})
+}
+async function jump(i){
+ if(busy)return;busy=true;let notice='';
+ try{
+ if(i>=29&&i<=31){activeDate=today();shownMonth=activeDate.slice(0,7)}
+ if(i>=7&&i<=9)mode=0
+ if(i===10){
+ let data={type:modes[mode],points:acts[mode][1],mine:true,avatar:22,by:nickname.trim()||'热心邻居',at:new Date().toISOString(),photo:picked,note:draft.trim()||acts[mode][2],nest:numbers[k],visitorId:sid,seed:true,source:'direct'}
+ let duplicate=false
+ if(online){
+  duplicate=(await api('action',data)).duplicate
+  ;({actions:records,claims}=await api('state'))
+ }else{
+  duplicate=records.some(r=>r.nest===data.nest && r.type===data.type && r.by===data.by && r.note===data.note && Date.now()-ts(r)<60000)
+  if(!duplicate){const next=[data,...records];store.pidanV2Records=JSON.stringify(next);records=next}
+ }
+ if(duplicate)notice='刚才已记录，无需重复提交。'
+ i=22+k;reward=!duplicate;nickname=data.by;store.pidanV2Name=data.by;draft='';picked=''
+ }
+ if(online&&(i===36||(i>=1&&i<=6)||(i>=29&&i<=31)))({actions:records,claims}=await api('state'))
+ if((i>=7&&i<=9||i>=19&&i<=21)&&!(idx>=7&&idx<=9||idx>=19&&idx<=21)){draft='';picked=''}
+ if(i===13||i===14)which=i-13;
+ if(i===15)download(which?'school.jpg':'home.jpg','快装猫箱一号-邀请卡.jpg')
+ if(i===25)download('kit.zip','快装猫箱一号-模型及纸样.zip')
+ if(i===26)download('guide.pdf','快装猫箱一号-安装附册.pdf')
+ if(i===27){let text=(which?'我能打印猫门，想找同学一起做猫箱。':'我有泡沫箱，想找会打印的邻居。')+' pidan 快装猫箱一号'+(online?' '+location.origin+'/build?from=share':'');try{await navigator.clipboard.writeText(text);notice='文案已复制'}catch{prompt('复制邀请文案',text)}}
+ if(i>=40&&i<=42){if(online)claims=await api('claim',{site:i-40,by:nickname});else{claims[i-40]=claims[i-40]||nickname.trim()||'热心邻居';store.pidanV2Claims=JSON.stringify(claims)}}
+ offset=0;history.pushState({i,k,which},'','#'+i);draw(i);if(notice)msg(notice)
+ }catch(e){msg(online?'暂时无法连接，请稍后重试。':'本机空间不足，请更换小一点的照片。')}finally{busy=false}
+}
+onpopstate=e=>{k=e.state?.k||0;which=e.state?.which||0;offset=0;draw(e.state?.i||0)}
+;(async()=>{let path=online?location.pathname.split('/').pop():new URLSearchParams(location.search).get('id'),i=path==='build'?28:path==='map'?1:numbers.includes(path)?numbers.indexOf(path)+4:0;
+ if(numbers.includes(path)) k=numbers.indexOf(path)
+ if(!online && path && !numbers.includes(path) && !['build','map'].includes(path)) {draw(0);msg('未收录该猫箱编号');return}
+ if(online)try{({actions:records,claims}=await api('state'))}catch{draw(0);msg('无法读取记录');return}
+ history.replaceState({i,k,which},'');draw(i)})()
+</script></html>
+

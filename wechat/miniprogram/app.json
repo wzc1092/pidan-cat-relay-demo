@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/relay/index",
+    "pages/write/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "快装猫箱一号",
+    "navigationBarBackgroundColor": "#faf8ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf8ef"
+  },
+  "sitemapLocation": "sitemap.json"
+}

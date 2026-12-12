@@ -1,0 +1,2 @@
+@import "../relay/index.wxss";
+.page{padding-top:64rpx}.site{background:#e3ebe2;padding:30rpx;border-radius:24rpx;margin-top:22rpx}.on{background:#ffd052}

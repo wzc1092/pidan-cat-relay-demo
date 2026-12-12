@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="head"><text class="logo" bindtap="go" data-view="map">pidan</text><text class="plan">猫为先公益计划　/　本机体验</text></view>
+  <block wx:if="{{view==='map'}}">
+    <view class="titlebar"><text class="title">猫箱地图</text><button class="pill" bindtap="go" data-view="lookup">NFC　碰一碰</button></view>
+    <view class="map">
+      <image src="/img/map.jpg" mode="aspectFill" class="fill"/>
+      <view wx:for="{{sites}}" wx:key="id" class="pin {{item.id===site.id?'on':''}}" style="left:{{item.x}}%;top:{{item.y}}%" data-i="{{index}}" bindtap="pin">{{item.name}}</view>
+      <text class="demo">示意地图</text>
+    </view>
+    <view class="titlebar"><text class="sub">{{site.name}}</text><text class="meta">猫箱 #{{site.id}}</text></view>
+    <view class="row" bindtap="go" data-view="detail">
+      <image src="/img/{{site.image}}.jpg" mode="aspectFill" class="thumb"/>
+      <view class="body"><view class="strong">{{site.cats}}</view><view class="muted">{{rows[0].time}} · {{rows[0].by}} · {{rows[0].type}}</view><view>{{site.need}}</view></view>
+    </view>
+<view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper tone{{index%3}}"><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="detail">查看爱心接力</button>
+    <button class="plain" bindtap="go" data-view="build">我想一起做猫箱　↗</button>
+  </block>
+  <block wx:else>
+    <view class="back" data-view="{{view==='care'||view==='saved'||view==='story'?'detail':'map'}}" bindtap="go">‹　{{view==='care'||view==='saved'||view==='story'?'爱心接力':'猫箱地图'}}</view>
+    <block wx:if="{{view==='lookup'}}">
+      <view class="title">轻碰猫箱贴纸</view><button class="plain" bindtap="writer">写入测试贴纸 · 读回核对　›</button>
+      <image class="hero" src="/img/tap.jpg" mode="aspectFill"/>
+      <view>安卓手机打开 NFC，点下方按钮后，把手机背面靠近测试贴纸。</view>
+      <button class="primary yellow" bindtap="scan">{{waiting?'正在读卡 · 点此取消':'开始读贴纸'}}</button>
+      <view class="sub small">也可以输入猫箱编号</view>
+      <view class="inline"><input type="number" maxlength="12" value="{{code}}" data-field="code" bindinput="field" bindconfirm="enter" placeholder="例如 10364"/><button class="pill" bindtap="enter">进入</button></view>
+      <view class="muted">iPhone 和无 NFC 设备可输编号。测试编号为 10364、10365、10366。</view>
+    </block>
+    <block wx:else>
+      <view class="title">{{view==='points'?'我的 pidan 积分':view==='latest'?'最新接力':view==='detail'?'爱心接力':view==='build'?'一起做个猫箱':view==='story'?site.cats:view==='saved'?'已记下这次接力':'接力打卡'}}</view>
+      <view class="titlebar compact"><text class="strong">{{site.name}}　#{{site.id}}</text><text class="meta">{{site.cats}}</text></view>
+      <block wx:if="{{view==='detail'}}">
+        <view class="pair"><view wx:for="{{cats}}" wx:key="name" class="portrait" data-view="story" bindtap="go"><image mode="aspectFill" src="/img/{{item.image}}.jpg"/><view class="strong">{{item.name}}</view><view class="meta">{{item.author}} 发起并更新</view></view></view>
+<button class="plain" bindtap="go" data-view="points">我的 pidan 积分 · {{points}}　›</button>
+<view class="spread"><picker mode="date" bindchange="calendar"><view class="pill">{{day || '按日历查看' }}　⌄</view></picker><text class="link" bindtap="clearDay">全部 {{rows.length}} 条</text></view><view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper tone{{index%3}}"><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="care">我来接力</button>
+        <button class="plain" bindtap="go" data-view="build">发起共建　↗</button>
+      </block>
+      <block wx:elif="{{view==='story'}}">
+        <image class="hero" mode="aspectFill" src="/img/{{site.image}}.jpg"/>
+        <view>{{site.story}}</view><button class="primary" bindtap="go" data-view="care">我来接力</button>
+      </block>
+      <block wx:elif="{{view==='care'}}">
+        <view class="strong small">今天做了什么</view>
+        <view class="choices"><button wx:for="{{modes}}" wx:key="*this" class="pill {{mode===item?'yellow':''}}" bindtap="choose" data-mode="{{item}}">{{item}}</button></view>
+        <view class="paper tone0"><image class="face" src="/img/avatar22.png"/><view class="body"><input maxlength="12" value="{{name}}" placeholder="热心邻居" bindinput="field" data-field="name"/>
+        <textarea maxlength="100" placeholder="给下一位邻居留句话" value="{{note}}" bindinput="field" data-field="note"/></view></view>
+        <button class="primary" bindtap="save">保存接力记录</button>
+      </block>
+      <block wx:elif="{{view==='saved'}}">
+        <view class="curtain"><view class="pop"><view class="sub">获得 {{rows[0].points}} pidan 积分</view><view class="muted">演示积分，不能实际抵扣。</view>
+<button class="primary yellow" bindtap="go" data-view="points">查看我的积分</button>
+<button class="plain" bindtap="shop">去淘宝看 pidan · 复制链接</button>
+<button class="plain" bindtap="go" data-view="latest">查看最新接力</button></view></view></block>
+<block wx:elif="{{view==='latest'}}"><view class="spread"><picker mode="date" bindchange="calendar"><view class="pill">{{day || '按日历查看' }}　⌄</view></picker><text class="link" bindtap="clearDay">全部 {{rows.length}} 条</text></view><view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper tone{{index%3}}"><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="detail">查看刚才的记录</button>
+        <button class="plain" bindtap="go" data-view="build">邀请朋友一起做猫箱</button>
+      </block>
+      <block wx:elif="{{view==='points'}}">
+<view class="felt"><view class="sub">{{points}} 分　·　{{level}}</view><view class="choices"><view wx:for="{{awards}}" wx:key="*this" class="prize"><image class="face" src="/img/avatar{{index+3}}.png"/>{{item}}</view></view></view>
+<view class="paper tone1"><image class="face" src="/img/avatar2.png"/><view>山茶团子　·　细心又靠谱<view>雨后你还来检查猫窝，小橘睡得很香。</view></view></view>
+<button class="primary" bindtap="expand">积分明细　{{expanded?'收起':'展开'}}</button>
+<view wx:if="{{expanded}}" wx:for="{{ledger}}" wx:key="at" class="paper tone0"><view class="body">{{item.time}} · {{item.place}} #{{item.nest}}<view>{{item.type}} · {{item.note}}</view></view>+{{item.points}}</view>
+<button class="plain" bindtap="go" data-view="detail">回到爱心接力</button></block>
+<block wx:elif="{{view==='build'}}">
+        <image class="hero" src="/img/tap.jpg" mode="aspectFill"/>
+        <view>{{site.ready}}，还需要一位伙伴。</view>
+        <view class="highlight">{{site.task}}　{{claimed?'已认领':'待认领'}}</view>
+        <button class="primary" bindtap="claim">{{claimed?'取消我的认领':'我来认领'}}</button>
+        <button class="plain" open-type="share">邀请微信好友　↗</button>
+      </block>
+    </block>
+  </block>
+  <view class="foot">示例点位与配图 · 新记录和认领仅保存在这台设备</view>
+</view>

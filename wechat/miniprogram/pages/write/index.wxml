@@ -1,0 +1,6 @@
+<view class="page"><view class="title">NFC 测试贴纸</view>
+<view wx:for="{{sites}}" wx:key="id" class="site {{id===item.id?'on':''}}" bindtap="choose" data-id="{{item.id}}">{{item.name}}　#{{item.id}}</view>
+<view class="highlight">{{text}}</view><view>{{message}}</view>
+<button wx:if="{{busy}}" class="primary" bindtap="cancel">取消</button>
+<block wx:else><button class="primary" data-op="write" bindtap="start">写入空白测试贴</button>
+<button class="plain" bindtap="start" data-op="read">读回核对</button></block></view>
