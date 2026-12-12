@@ -2,7 +2,7 @@
 
 在小区或校园看到猫箱时，手机轻碰黄色贴纸，看看谁刚换过水、猫咪今天有没有来。做完一件小事，给下一位邻居留张便签。
 
-[**下载离线 HTML**](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay-Demo.html)　·　[**完整 ZIP**](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay-Demo.zip)　·　[**Figma 交互演示**](https://www.figma.com/proto/cS0QV4NZcS65JwCJc0SjVe/Cat-Relay?node-id=0-2&page-id=0%3A1&starting-point-node-id=0%3A2&scaling=scale-down&content-scaling=fixed)　·　[设计画布](https://www.figma.com/design/cS0QV4NZcS65JwCJc0SjVe/Cat-Relay)　·　[下载 .fig](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay.fig)
+[**下载离线 HTML**](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay-Demo.html)　·　[**完整 ZIP**](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay-Demo.zip)　·　[**Figma 交互演示**](https://www.figma.com/proto/ARyxGKe2oOhiBNYRm3rhn4/Cat-Relay-Notes?node-id=0-2&page-id=0%3A1&starting-point-node-id=0%3A2&scaling=scale-down&content-scaling=fixed)　·　[设计画布](https://www.figma.com/design/ARyxGKe2oOhiBNYRm3rhn4/Cat-Relay-Notes)　·　[下载 .fig](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay.fig)
 
 ![猫箱地图、双猫档案、打卡便签、积分奖励、勋章板、积分明细、日历与最新接力](screens/overview.jpg)
 
@@ -39,3 +39,4 @@ node tests/api.mjs
 ## 数据与素材
 
 使用自带样例即可体验，不必提供微信身份或实际位置。自行添加的昵称、照片和记录保存在当前设备，请勿上传真实住址、猫箱精确坐标、私人照片或本机项目配置。示意场景和模拟活动数据不代表实际投放效果。项目用于设计展示和测试，品牌名称和标识归相应权利人所有。
+
