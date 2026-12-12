@@ -12,7 +12,7 @@
       <image src="/img/{{site.image}}.jpg" mode="aspectFill" class="thumb"/>
       <view class="body"><view class="strong">{{site.cats}}</view><view class="muted">{{rows[0].time}} · {{rows[0].by}} · {{rows[0].type}}</view><view>{{site.need}}</view></view>
     </view>
-<view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper tone{{index%3}}"><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="detail">查看爱心接力</button>
+<view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper"><image class="scrap" src="/img/paper{{index%5}}.png"/><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="detail">查看爱心接力</button>
     <button class="plain" bindtap="go" data-view="build">我想一起做猫箱　↗</button>
   </block>
   <block wx:else>
@@ -32,7 +32,7 @@
       <block wx:if="{{view==='detail'}}">
         <view class="pair"><view wx:for="{{cats}}" wx:key="name" class="portrait" data-view="story" bindtap="go"><image mode="aspectFill" src="/img/{{item.image}}.jpg"/><view class="strong">{{item.name}}</view><view class="meta">{{item.author}} 发起并更新</view></view></view>
 <button class="plain" bindtap="go" data-view="points">我的 pidan 积分 · {{points}}　›</button>
-<view class="spread"><picker mode="date" bindchange="calendar"><view class="pill">{{day || '按日历查看' }}　⌄</view></picker><text class="link" bindtap="clearDay">全部 {{rows.length}} 条</text></view><view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper tone{{index%3}}"><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="care">我来接力</button>
+<view class="spread"><picker mode="date" bindchange="calendar"><view class="pill">{{day || '按日历查看' }}　⌄</view></picker><text class="link" bindtap="clearDay">全部 {{rows.length}} 条</text></view><view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper"><image class="scrap" src="/img/paper{{index%5}}.png"/><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="care">我来接力</button>
         <button class="plain" bindtap="go" data-view="build">发起共建　↗</button>
       </block>
       <block wx:elif="{{view==='story'}}">
@@ -41,24 +41,29 @@
       </block>
       <block wx:elif="{{view==='care'}}">
         <view class="strong small">今天做了什么</view>
-        <view class="choices"><button wx:for="{{modes}}" wx:key="*this" class="pill {{mode===item?'yellow':''}}" bindtap="choose" data-mode="{{item}}">{{item}}</button></view>
-        <view class="paper tone0"><image class="face" src="/img/avatar22.png"/><view class="body"><input maxlength="12" value="{{name}}" placeholder="热心邻居" bindinput="field" data-field="name"/>
+        <view class="choices"><button wx:for="{{modes}}" wx:key="*this" class="pill {{mode===item?'yellow':''}}" bindtap="choose" data-mode="{{item}}"><image class="emoji" src="/img/care{{index}}.png"/>{{item}}</button></view>
+        <view class="paper"><image class="scrap" src="/img/paper0.png"/><image class="face" src="/img/avatar22.png"/><view class="body"><input maxlength="12" value="{{name}}" placeholder="热心邻居" bindinput="field" data-field="name"/>
         <textarea maxlength="100" placeholder="给下一位邻居留句话" value="{{note}}" bindinput="field" data-field="note"/></view></view>
         <button class="primary" bindtap="save">保存接力记录</button>
       </block>
-      <block wx:elif="{{view==='saved'}}">
-        <view class="curtain"><view class="pop"><view class="sub">获得 {{rows[0].points}} pidan 积分</view><view class="muted">演示积分，不能实际抵扣。</view>
-<button class="primary yellow" bindtap="go" data-view="points">查看我的积分</button>
-<button class="plain" bindtap="shop">去淘宝看 pidan · 复制链接</button>
-<button class="plain" bindtap="go" data-view="latest">查看最新接力</button></view></view></block>
-<block wx:elif="{{view==='latest'}}"><view class="spread"><picker mode="date" bindchange="calendar"><view class="pill">{{day || '按日历查看' }}　⌄</view></picker><text class="link" bindtap="clearDay">全部 {{rows.length}} 条</text></view><view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper tone{{index%3}}"><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="detail">查看刚才的记录</button>
+<block wx:elif="{{view==='latest'||view==='saved'}}"><view class="spread"><picker mode="date" bindchange="calendar"><view class="pill">{{day || '按日历查看' }}　⌄</view></picker><text class="link" bindtap="clearDay">全部 {{rows.length}} 条</text></view><view class="fade"><scroll-view scroll-y class="stream" scroll-top="{{day?0:1}}"><view wx:for="{{visible}}" wx:key="at"><view class="paper"><image class="scrap" src="/img/paper{{index%5}}.png"/><image class="face" src="/img/avatar{{item.avatar}}.png"/><view class="body"><view class="spread"><text class="author">{{item.by}}</text><text class="meta">{{item.time}}</text></view><text class="chip">{{item.type}}</text><view>{{item.note}}</view></view></view></view><view wx:if="{{!visible.length}}" class="muted">这天还没有记录。</view><view style="height:30rpx"></view></scroll-view></view><button class="primary" bindtap="go" data-view="detail">查看刚才的记录</button>
         <button class="plain" bindtap="go" data-view="build">邀请朋友一起做猫箱</button>
-      </block>
+
+<view wx:if="{{view==='saved'}}" class="curtain"><view class="pop">
+<button class="cross" bindtap="go" data-view="latest" aria-label="关闭">×</button><view class="sub">接力完成</view>
+<image class="giftCat" mode="aspectFit" src="/img/gift.png"/>
+<view class="strong">获得 <text class="gain">+{{rows[0].points}}</text> pidan 积分</view>
+<view class="muted">{{site.name}} · {{rows[0].type}}　累计 {{points}} 分</view>
+<button class="primary" bindtap="go" data-view="points">查看我的积分</button>
+<button class="plain" bindtap="shop">去淘宝看 pidan · 复制链接</button>
+<view class="meta">演示积分，不能实际抵扣</view></view>
+<view wx:for="{{ribbons}}" wx:key="*this" class="ribbon" style="left:{{item}}%;animation-delay:{{index%5*0.13}}s"></view></view>
+</block>
       <block wx:elif="{{view==='points'}}">
 <view class="felt"><view class="sub">{{points}} 分　·　{{level}}</view><view class="choices"><view wx:for="{{awards}}" wx:key="*this" class="prize"><image class="face" src="/img/avatar{{index+3}}.png"/>{{item}}</view></view></view>
-<view class="paper tone1"><image class="face" src="/img/avatar2.png"/><view>山茶团子　·　细心又靠谱<view>雨后你还来检查猫窝，小橘睡得很香。</view></view></view>
+<view class="paper"><image class="scrap" src="/img/paper1.png"/><image class="face" src="/img/avatar2.png"/><view>山茶团子　·　细心又靠谱<view>雨后你还来检查猫窝，小橘睡得很香。</view></view></view>
 <button class="primary" bindtap="expand">积分明细　{{expanded?'收起':'展开'}}</button>
-<view wx:if="{{expanded}}" wx:for="{{ledger}}" wx:key="at" class="paper tone0"><view class="body">{{item.time}} · {{item.place}} #{{item.nest}}<view>{{item.type}} · {{item.note}}</view></view>+{{item.points}}</view>
+<view wx:if="{{expanded}}" wx:for="{{ledger}}" wx:key="at" class="paper"><image class="scrap" src="/img/paper0.png"/><view class="body">{{item.time}} · {{item.place}} #{{item.nest}}<view>{{item.type}} · {{item.note}}</view></view>+{{item.points}}</view>
 <button class="plain" bindtap="go" data-view="detail">回到爱心接力</button></block>
 <block wx:elif="{{view==='build'}}">
         <image class="hero" src="/img/tap.jpg" mode="aspectFill"/>

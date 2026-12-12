@@ -9,7 +9,7 @@ function beijing(epoch) {
 }
 Page({
   data:{sites,view:'map',site:sites[0],rows:[],mode:'换水',name:'',note:'',code:'',waiting:false,
-    modes:Demo.options.map(o=>o[0]),claimed:false,total:0,expanded:false,points:0,
+    ribbons:[5,33,21,78,55,44,65,9,16,89,27,97,38,61,82,73],modes:Demo.options.map(o=>o[0]),claimed:false,total:0,expanded:false,points:0,
     awards:['清泉小卫士','晴天巡逻员','猫碗管家','猫窝修理匠','雨天小伞','温暖搬运工']},
   onLoad(query) {
     this.examples=Demo.examples()

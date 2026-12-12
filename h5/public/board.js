@@ -32,10 +32,12 @@ const wrap=(html,fade=false)=>'<div class="scroll'+(fade?' fade':'')+'">'+html+'
 let mode=0,activeDate=today(),shownMonth=activeDate.slice(0,7),returnFrom=0,dayFilter='全部',reward=false
 const medalNames=['清泉守护者','扫叶小能手','猫语翻译官','晴雨巡逻员','爪印收藏家','街角好邻居']
 const stamps=['<path d="M32 6Q8 33 13 44Q32 69 51 44Q57 31 32 6" fill="#4f9cbd"/><path d="M20 39q0 7 8 9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>','<path d="M10 50Q2 14 55 8Q59 60 10 50" fill="#277162"/><path d="M8 55L43 21M23 40l-1-14m6 9 16 1" stroke="#ffe2a2" stroke-width="3"/>',pet(0).split('>')[0]?pet(0).replace(/^<svg[^>]+>|<\/svg>$/g,''):'','<path d="M32 9v43q0 11-10 2" stroke="#14392f" stroke-width="4" fill="none"/><path d="M5 34a27 22 0 0 1 54 0Q47 28 40 36Q31 28 23 36Q14 28 5 34" fill="#dd664b"/>','<g fill="#255649"><ellipse cx="32" cy="42" rx="17" ry="12"/><circle cx="12" cy="29" r="6"/><circle cx="25" cy="18" r="7"/><circle cx="41" cy="18" r="7"/><circle cx="53" cy="30" r="6"/></g>','<path d="M32 55Q-8 26 12 13Q23 7 32 20Q43 6 54 14Q70 29 32 55" fill="#ec7966"/>']
+const art=(name,cls,alt='')=>'<img class="'+cls+'" alt="'+alt+'" src="'+(bundle?asset(name+'.png'):'../../wechat/miniprogram/img/'+name+'.png')+'">'
+const scrap=i=>art('paper'+(i%5),'scrap')
 function paper(r,i,compact=false){
  const av=r.avatar??22,j=numbers.indexOf(r.nest),img=activity(r)==='观察'?[5,6,7][j]:activity(r)==='换水'?4:[0,2,1][j]
  const pic=r.photo?'<img class="snap" alt="本次照片" src="'+esc(r.photo)+'">':(!compact&&r.seed&&!r.visitorId&&i%3===0?photo(img,'snap'):'')
- return '<div class="note" style="--paper:'+palette[(i+j+5)%5]+'"><div class="row">'+face(av)+'<div class="grow"><b>'+esc(r.by)+'</b><div class="small">'+when(r)+'</div></div><span class="chip">'+esc(activity(r))+'</span></div><div class="row"><p class="grow">'+esc(r.note)+'</p>'+pic+'</div></div>'
+ return '<div class="note">'+scrap(i+j+5)+'<div class="row">'+face(av)+'<div class="grow"><b>'+esc(r.by)+'</b><div class="small">'+when(r)+'</div></div><span class="chip">'+esc(activity(r))+'</span></div><div class="row"><p class="grow">'+esc(r.note)+'</p>'+pic+'</div></div>'
 }
 function feed(rows,compact=false){return rows.length?rows.map((r,i)=>paper(r,i,compact)).join(''):'<p class="small">这天还没有记录。</p>'}
 function mapView(){
@@ -47,7 +49,7 @@ function detail(){
  return heading('爱心接力',button('返回地图',1+k))+wrap(label()+'<div class="catpair">'+cards+'</div><div class="row"><small>'+['一颗松子','椰青','青禾猫社'][k]+' 发起并更新档案</small>'+button('▶ 猫咪故事',16+k,'chip')+'</div><div class="row" style="margin:20px 0"><h3>接力便签</h3>'+button('日历 · '+atBox(k).length+' 条 ›',29+k)+'</div>'+feed(atBox(k)))+dock(button('我来接力',7+k,'cta')+button('发起共建',11,'ghost'))
 }
 function formView(){
- return heading('接力打卡',button('返回',4+k))+wrap(label()+'<div class="photo">'+photo(mode===0?4:mode===3?[5,6,7][k]:[0,2,1][k]) +action(picked?'更换照片':'＋ 添加照片','photo')+'</div><div class="row"><h3>今天做了什么</h3><span class="chip">+'+acts[mode][1]+' 积分</span></div><div class="options">'+acts.map(([m],i)=>action(m,'mode'+i,'pill '+(i===mode?'yellow':''))).join('')+'</div><div class="form"><div class="row">'+face(22)+'<input id="nick" maxlength="10" aria-label="昵称" value="'+esc(nickname)+'" placeholder="热心邻居"></div><textarea id="memo" maxlength="100" placeholder="给下一位邻居留句话" aria-label="留言">'+esc(draft||acts[mode][2])+'</textarea><div class="row"><small>仅保存在本机</small><small id="count"></small></div></div>')+dock(action('保存接力记录','save','cta'))
+ return heading('接力打卡',button('返回',4+k))+wrap(label()+'<div class="photo">'+photo(mode===0?4:mode===3?[5,6,7][k]:[0,2,1][k]) +action(picked?'更换照片':'＋ 添加照片','photo')+'</div><div class="row"><h3>今天做了什么</h3><span class="chip">+'+acts[mode][1]+' 积分</span></div><div class="options">'+acts.map(([m],i)=>action(art('care'+i,'emoji')+m,'mode'+i,'pill '+(i===mode?'yellow':''))).join('')+'</div><div class="form">'+scrap(0)+'<div class="row">'+face(22)+'<input id="nick" maxlength="10" aria-label="昵称" value="'+esc(nickname)+'" placeholder="热心邻居"></div><textarea id="memo" maxlength="100" placeholder="给下一位邻居留句话" aria-label="留言">'+esc(draft||acts[mode][2])+'</textarea><div class="row"><small>仅保存在本机</small><small id="count"></small></div></div>')+dock(action('保存接力记录','save','cta'))
 }
 function calendar(){
  const [y,m]=shownMonth.split('-').map(Number),off=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,len=new Date(Date.UTC(y,m,0)).getUTCDate()
@@ -66,14 +68,24 @@ function ledger(){
 function points(){
  const mine=myRows(),sum=balance(),types=new Set(mine.map(activity))
  const earned=[types.has('换水'),types.has('清洁'),types.has('观察'),types.has('防雨检查'),mine.length>=5,new Set(mine.map(r=>r.nest)).size>=3]
- return heading('我的 pidan 积分',button('回到接力',4+k))+wrap('<div class="row" style="margin-bottom:12px">'+action('积分明细　⌄','ledger')+action('试算购物抵扣','redeem','pill yellow')+'</div><div class="felt"><div class="row">'+face(22)+'<div class="grow"><b>'+esc(nickname)+'</b><div>'+Demo.level(sum)+'</div></div><div class="score">'+sum+'</div></div><div class="row" style="margin:14px 0"><span>照护 '+mine.length+' 次</span><span>勋章 '+earned.filter(Boolean).length+' / 6</span></div><div class="medals">'+medalNames.map((name,i)=>'<div class="medal"><div class="patch" style="background:'+['#ffe180','#f5bea9','#c8e1cb','#a7d7ed','#f8db88','#e7dbfc'][i]+';opacity:'+(earned[i]?1:.45)+'">'+iconSvg(stamps[i])+'</div>'+name+'</div>').join('')+'</div><div class="quote"><div class="row">'+face(0)+'<b class="grow">快乐的小鸟</b><span class="chip">细心靠谱</span></div><p>你总会记得洗干净水碗。今天小橘喝完水，又在这儿等了好久。</p></div><div class="quote" style="--paper:#dce9df"><div class="row">'+face(7)+'<b class="grow">阿栗</b><span class="chip">猫咪磁铁</span></div><p>怕生的芝麻今天主动来蹭你啦！</p></div></div><div class="ledger">'+photo(5,'face')+'<div class="grow"><b>芝麻送来一枚爪印</b><div class="small">轻点回应它</div></div>'+action('摸摸头','pat','mini')+'</div><small>示例积分和评价仅供体验，不可实际抵扣。</small>')+dock(action('去淘宝看 pidan　↗','shop','cta'))
+ return heading('我的 pidan 积分',button('回到接力',4+k))+wrap('<div class="row" style="margin-bottom:12px">'+action('积分明细　⌄','ledger')+action('试算购物抵扣','redeem','pill yellow')+'</div><div class="felt"><div class="row">'+face(22)+'<div class="grow"><b>'+esc(nickname)+'</b><div>'+Demo.level(sum)+'</div></div><div class="score">'+sum+'</div></div><div class="row" style="margin:14px 0"><span>照护 '+mine.length+' 次</span><span>勋章 '+earned.filter(Boolean).length+' / 6</span></div><div class="medals">'+medalNames.map((name,i)=>'<div class="medal"><div class="patch" style="background:'+['#ffe180','#f5bea9','#c8e1cb','#a7d7ed','#f8db88','#e7dbfc'][i]+';opacity:'+(earned[i]?1:.45)+'">'+iconSvg(stamps[i])+'</div>'+name+'</div>').join('')+'</div><div class="quote">'+scrap(0)+'<div class="row">'+face(0)+'<b class="grow">快乐的小鸟</b><span class="chip">细心靠谱</span></div><p>你总会记得洗干净水碗。今天小橘喝完水，又在这儿等了好久。</p></div><div class="quote">'+scrap(1)+'<div class="row">'+face(7)+'<b class="grow">阿栗</b><span class="chip">猫咪磁铁</span></div><p>怕生的芝麻今天主动来蹭你啦！</p></div></div><div class="ledger">'+photo(5,'face')+'<div class="grow"><b>芝麻送来一枚爪印</b><div class="small">轻点回应它</div></div>'+action('摸摸头','pat','mini')+'</div><small>示例积分和评价仅供体验，不可实际抵扣。</small>')+dock(action('去淘宝看 pidan　↗','shop','cta'))
 }
 function latest(){
  return heading('最新接力',button('日历',29+k))+wrap(label()+'<div style="height:17px"></div>'+feed(atBox(k)))+dock(button('查看爱心接力',4+k,'cta')+button('发起共建',11,'ghost'))
 }
-function sheet(title,body){
+function sheet(title,body,gift=false){
  const old=root.querySelector('.shade');if(old)old.remove()
- const layer=document.createElement('div');layer.className='shade';layer.innerHTML='<section class="sheet" role="dialog" aria-modal="true"><div class="row"><h2>'+title+'</h2>'+action('×','close','close')+'</div>'+body+'</section>'
+ const layer=document.createElement('div')
+ layer.className=gift?'shade celebration':'shade'
+ layer.innerHTML='<section class="sheet" role="dialog" aria-label="'+title+'" aria-modal="true"><div class="row"><h2>'+title+'</h2><button class="close" aria-label="关闭" data-act="close">×</button></div>'+body+'</section>'
+ if(gift&&!window.captureMode&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let j=0;j<26;j++){
+   const strip=document.createElement('i')
+   strip.style.cssText='left:'+((j*37)%100)+'%;background:'+['#ffc637','#ff845e','#69cca1','#aea0ff'][j%4]
+   layer.append(strip)
+   strip.animate([{transform:'translate(0,-10px)'},{transform:'translate('+Math.sin(j)*58+'px,90vh) rotate('+(360+57*j)+'deg)',opacity:0}],{duration:1150+j%7*133,delay:j%5*55,fill:'both'}).onfinish=()=>strip.remove()
+  }
+ }
  root.querySelector('.board').append(layer)
  layer.onclick=e=>{if(e.target===layer)layer.remove()}
  fillPics(layer)
@@ -81,7 +93,10 @@ function sheet(title,body){
 function fillPics(el){el.querySelectorAll('img[data-pic]').forEach(n=>n.src=photos[+n.dataset.pic])}
 function openReward(){
  const plus=score(records[0])
- sheet('接力完成','<div class="ticket"><b>pidan 爱心积分</b><div class="score">+'+plus+'</div>'+places[k]+' · '+activity(records[0])+'　累计 '+balance()+' 分</div>'+action('查看我的积分','points','cta')+action('去淘宝看 pidan　↗','shop','ghost')+'<div class="small" style="text-align:center">积分为演示数据，淘宝不实际抵扣</div>')
+ sheet('接力完成',art('gift','giftCat','戴墨镜的小橘从礼盒里探出头')+
+  '<div class="earned">获得 <b>+'+plus+'</b> pidan 积分</div><div class="where">'+places[k]+' · '+activity(records[0])+'　累计 '+balance()+' 分</div>'+
+  action('查看我的积分','points','cta')+action('去淘宝看 pidan　↗','shop','ghost')+
+  '<div class="small">演示积分，不能实际抵扣</div>',true)
 }
 function handleAction(a,el){
  if(a==='close')el.closest('.shade').remove()
@@ -109,12 +124,14 @@ function board(i){
  const screen=i>=1&&i<=3?mapView:i>=4&&i<=6?detail:(i>=7&&i<=9||i>=19&&i<=21)?formView:i>=22&&i<=24?latest:i>=29&&i<=31?calendar:i===44?points:null
  if(!screen)return false
  const b=document.createElement('section');b.className='board';b.dataset.screen=i
+ if(window.captureMode)b.classList.add('still')
  b.style.setProperty('--grain','url("'+grain+'")')
  b.innerHTML='<div class="bar">'+button('pidan',0,'logo')+'<strong>猫为先公益计划</strong>'+action(balance()+' 积分','points','chip yellow')+'</div>'+screen()
  root.replaceChildren(b);fillPics(b)
  b.onclick=e=>{const btn=e.target.closest('button');if(!btn)return;if(btn.dataset.go!==undefined)jump(+btn.dataset.go);else if(btn.dataset.act)handleAction(btn.dataset.act,btn)}
  if(screen===formView){
   const nick=b.querySelector('#nick'),memo=b.querySelector('#memo')
+  b.querySelectorAll('.options button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===mode)))
   nick.oninput=()=>nickname=nick.value;memo.oninput=()=>{draft=memo.value;b.querySelector('#count').textContent=draft.length+' / 100'}
   if(picked)b.querySelector('.photo img').src=picked
  }

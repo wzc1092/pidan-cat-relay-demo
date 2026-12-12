@@ -7,6 +7,9 @@ for (const name of ['tap','map','campus','courtyard','home','school','water','se
  const type={jpg:'image/jpeg',mp4:'video/mp4',pdf:'application/pdf',zip:'application/zip'}[name.split('.').pop()]
  assets[name]='data:'+type+';base64,'+readFileSync(src+name).toString('base64')
 }
+for(const name of ['gift',...Array.from({length:8},(_,i)=>'care'+i),...Array.from({length:5},(_,i)=>'paper'+i)]) {
+ assets[name+'.png']='data:image/png;base64,'+readFileSync('wechat/miniprogram/img/'+name+'.png').toString('base64')
+}
 const ui=['wechat/miniprogram/demo.js',src+'界面.js',src+'board.js'].map(f=>readFileSync(f,'utf8')).join('\n;\n')
 let html=readFileSync(src+'index.html','utf8')
 html=html.replace('<link rel="stylesheet" href="board.css">',()=>'<style>'+readFileSync(src+'board.css','utf8')+'</style>')
