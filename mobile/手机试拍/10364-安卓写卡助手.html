@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>猫屋 10364 · 写卡</title>
+<style>body{max-width:34rem;margin:auto;padding:1.5rem;font:17px/1.65 system-ui;color:#28291e;background:#faf9f1}
+textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:.65rem}button{background:#f6da65;border:0;border-radius:.6rem}img{width:9rem}</style>
+<h1>给猫屋 10364 配贴纸</h1><p>给管理员。只在首次贴标或换标时写一次。</p>
+<label for="url">写入一条 URL / URI</label><textarea id="url" readonly rows="3">https://example.invalid/n/hw9m3q2ck6pv</textarea>
+<button id="copy">复制猫屋网址</button><p id="tip" role="status"></p>
+<ol><li>在安卓写卡工具的「读取」里碰一下自己的标签。确认支持 NDEF、可写，能放下至少 51 字节的 NDEF 消息。若工具只显示芯片总容量，先用容量明确的测试标签。</li>
+<li>查看已有记录。使用空白标签最方便。已有内容时先停下核对，确认这张标签可以覆盖，再单独确认写入。遇到只读、受保护或格式未知的标签就换一张。</li>
+<li>选择写入 → 添加记录 → URL / URI，只留上面这一条。确认后写入，保持标签可改写。</li>
+<li>挪开标签，重新「读取」，逐字核对唯一 URI。退出工具，用手机碰贴；应看到猫屋 10364。首次访问只会看到介绍页。</li></ol>
+<p><a href="https://example.invalid/n/hw9m3q2ck6pv">查看猫屋 10364</a> · <a href="https://example.invalid/">手输编号</a></p>
+<img alt="打开同一只猫屋的备用二维码" src="10364-备用二维码.png"><p>平时碰一下即可。换水、照片和积分保存在后台。</p>
+<script>document.querySelector('#copy').onclick=async()=>{const u=document.querySelector('#url'),t=document.querySelector('#tip');try{await navigator.clipboard.writeText(u.value);t.textContent='已复制猫屋网址。'}catch{u.focus();u.select();t.textContent='已选中网址，长按复制。'}}</script></html>

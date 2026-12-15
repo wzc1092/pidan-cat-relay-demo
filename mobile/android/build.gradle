@@ -1,0 +1,53 @@
+plugins { id 'com.android.application' version '8.9.2' }
+
+def edition = providers.gradleProperty('edition').getOrElse('demo')
+if (!(edition in ['demo','connected','parallel'])) throw new GradleException('Unknown edition')
+def offlineDemo = edition == 'demo'
+def host = offlineDemo ? 'example.invalid' : providers.environmentVariable('CATRELAY_HOST').getOrElse('')
+if (!(host ==~ /[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/)) throw new GradleException('Set CATRELAY_HOST to your HTTPS hostname')
+def mapKey = offlineDemo ? '' : providers.environmentVariable('CATRELAY_TENCENT_KEY').getOrElse('not_configured')
+def releaseVersion = file('../../VERSION').text.trim()
+def demoLogin = new Properties()
+if (offlineDemo) file('../demo.properties').withInputStream { demoLogin.load(it) }
+
+android {
+    namespace 'cn.catrelay.pilot'
+    buildFeatures { buildConfig = true }
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId = offlineDemo ? 'cn.catrelay.demo' : edition == 'parallel' ? 'cn.catrelay.pilot.nfctest' : 'cn.catrelay.pilot'
+        minSdk 26
+        targetSdk 35
+        versionCode 29
+        versionName releaseVersion
+        manifestPlaceholders = [tencentKey:mapKey, relayHost:host]
+        buildConfigField 'boolean', 'DEMO', offlineDemo.toString()
+        buildConfigField 'String', 'ORIGIN', '"https://' + host + '"'
+        buildConfigField 'String', 'DEMO_USER', '"' + demoLogin.getProperty('username','') + '"'
+        buildConfigField 'String', 'DEMO_PASS', '"' + demoLogin.getProperty('password','') + '"'
+        ndk { abiFilters 'armeabi-v7a','arm64-v8a','x86_64' }
+    }
+    sourceSets {
+        main {
+            manifest.srcFile offlineDemo ? 'AndroidManifest.demo.xml' : 'AndroidManifest.xml'
+            java.srcDirs = ['src', offlineDemo ? 'demo' : 'connected']
+            assets.srcDirs = ['assets']
+            res.srcDirs = ['res']
+        }
+        if (edition == 'parallel') {
+            debug.manifest.srcFile 'AndroidManifest.parallel.xml'
+            release.manifest.srcFile 'AndroidManifest.parallel.xml'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packaging { jniLibs { useLegacyPackaging = true } }
+}
+
+dependencies {
+    if (!offlineDemo) {
+        def localMap = providers.environmentVariable('CATRELAY_MAP_AAR').getOrElse('')
+        if (localMap) implementation files(localMap)
+        else implementation 'com.tencent.map:tencent-map-vector-sdk:5.6.3'
+    }
+}

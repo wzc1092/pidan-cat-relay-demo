@@ -8,3 +8,22 @@ project.private.config.json
 *.pem
 *.key
 *.pfx
+
+# Android, local accounts and developer output
+.gradle/
+local.properties
+**/build/
+mobile/android/hardware-tests/out/
+mobile/offline-results/
+mobile/app/static/assetlinks.json
+*.jks
+*.keystore
+*.p12
+*.apk
+*.aab
+*.sqlite*
+*.db
+__pycache__/
+.venv/
+.idea/
+*.iml

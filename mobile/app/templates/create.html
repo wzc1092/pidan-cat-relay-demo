@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef"><title>楼下猫屋 · {{ '编辑猫窝' if home else '新建猫窝' }}</title>
+<link rel="stylesheet" href="/static/entry.css?v=4">
+<link rel="stylesheet" href="/static/placement.css?v=3">
+<script defer src="/static/placement.js?v=2"></script>
+<script defer src="/static/photo.js?v=4"></script><script defer src="/static/create.js?v=5"></script>
+</head><body><main class="create">
+<header><b class="brand">pidan <span>／ 爱心接力</span></b><a href="/">全部猫窝</a></header>
+<h1>{{ '编辑猫窝' if home else '新建猫窝' }}</h1>
+{% if not home %}<aside id="local-banner" class="local-banner" hidden>
+  <div><b id="local-heading">有一份本机草稿</b>
+    <button id="delete-local" type="button">删除本机草稿</button></div>
+  <a id="resume-local" href="/create?resume=1">继续填写</a>
+  <small id="local-info" role="status"></small>
+</aside>{% endif %}
+{% with in_form=true %}{% include 'placement.html' %}{% endwith %}
+<form id="create" data-number="{{ home.number if home else '' }}" data-revision="{{ home.revision if home else 0 }}"
+ data-point="{{ (home.point if home else none)|tojson|forceescape }}" method="post">
+<div class="upload" id="upload">
+  <img id="preview" alt="猫窝照片" {% if home %}src="{{ home.photo }}"{% else %}hidden{% endif %}>
+  <div class="pick">
+    <button type="button" id="camera">拍一张</button><button type="button" id="album">从相册选</button>
+  </div>
+</div>
+<input type="file" id="snap" accept="image/*" capture="environment" hidden>
+<input type="file" id="file" accept="image/*" hidden>
+<small>从侧前方拍，带上猫门和纸条。避开人脸、门牌和路标。</small>
+<label for="title">猫窝名字</label>
+<input id="title" placeholder="例如，桂花树下的小屋" required maxlength="24" value="{{ home.title if home else '' }}">
+<label for="area">所在小区或校园</label>
+<input id="area" placeholder="只写小区或学校名" maxlength="36" value="{{ home.area if home else '' }}">
+<div class="location">
+<div class="row"><b>具体位置</b><small>仅自己可见</small></div>
+  <p id="fix" role="status"></p>
+  <div class="row"><button id="locate" type="button">用当前位置</button>
+  <button id="clear" hidden type="button">移除定位</button></div>
+  <input id="directions" aria-label="位置备注" maxlength="100" placeholder="也可以手写位置，方便自己下次找" value="{{ home.directions if home else '' }}">
+</div>
+<label for="description">给来照料的人留句话 <small>选填</small></label>
+<textarea id="description" rows="2" maxlength="120" placeholder="比如，雨后路过的话，帮忙看看窝底有没有湿。">{{ home.description if home else '' }}</textarea>
+{% if not home %}
+<section class="local-option" aria-label="保存到这台设备">
+  <b>照片拍好了，晚点再填</b>
+  <small>本机只留一份草稿。同一浏览器能看到照片、名字、小区和留言，定位、位置备注和邀请码不会保存。</small>
+  <button id="save-local" type="button">先存到本机</button>
+  <p id="local-result" role="status" hidden></p>
+</section>
+{% endif %}
+{% if not member %}
+<div id="admission"><label for="invite">首次参加试拍</label>
+<input id="invite" type="password" autocomplete="off" maxlength="80" required placeholder="输入单独收到的试拍邀请">
+<small>上传时才需要邀请。用同一个浏览器回来，就能继续编辑。</small></div>
+{% endif %}
+<p class="scope">放好后，同组伙伴能看到照片、名字、小区和留言。保存的定位和位置备注只在你的编辑页显示。</p>
+<div class="footer"><p id="status" role="alert"></p>
+<button id="save" type="submit">{{ '保存修改' if home and home.placed else '已放好，上传猫窝' }}</button>
+{% if member and (not home or not home.placed) %}<button type="submit" id="draft">还没放好，存草稿</button>
+<small class="private-hint">这份草稿会上传，只有你自己能查看。</small>{% endif %}
+</div></form></main></body></html>

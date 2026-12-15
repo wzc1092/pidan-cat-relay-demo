@@ -1,0 +1,115 @@
+// Two isolated mobile-sized browser contexts. Use only with an invited filming group.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const dir=path.resolve(__dirname,'..')
+const origin=process.env.RELAY_FIXTURE_ORIGIN
+if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin||'')) throw Error('Use tests/fixture.py with a temporary database')
+const target=origin+'/n/hw9m3q2ck6pv'
+const out=process.env.CATRELAY_RECEIPTS?path.resolve(process.env.CATRELAY_RECEIPTS,'mobile'):path.join(dir,'验收','建窝流程','原入口回归')
+fs.mkdirSync(out,{recursive:true})
+const note='刚换了清水，门扇两边都能推开。'
+async function screenshot(page,name){
+ await page.locator('img:not([loading=lazy])').evaluateAll(els=>Promise.all(els.map(el=>el.decode())))
+ await page.screenshot({path:path.join(out,name+'.png')})
+}
+const errors=[]
+async function run(){
+ const browser=await chromium.launch({channel:'chrome',headless:true})
+ try{
+  const open=async(width,height,authorized=true)=>{
+   const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,isMobile:true,hasTouch:true,locale:'zh-CN'})
+   p.on('pageerror',e=>{errors.push(e.message);console.log('JS error',e.message)})
+   p.on('response',r=>{if(r.status()>=400&&authorized)console.log(new URL(r.url()).pathname,r.status())})
+   p.setDefaultTimeout(12000)
+   await p.goto(target,{waitUntil:'domcontentloaded',timeout:22000})
+   await p.getByRole('heading',{name:'猫屋 10364'}).waitFor()
+   if(authorized){
+     await p.getByRole('link',{name:'我有试拍邀请'}).click()
+     await p.getByLabel('试拍邀请码').fill('fixture-only')
+     await p.getByRole('button',{name:'加入并查看猫屋'}).click()
+   }
+   return p
+  }
+  const [a,b,c]=await Promise.all([open(393,852),open(375,812),open(360,760,false)])
+  const click=(p,s)=>p.getByRole('button',{name:s,exact:true}).first().click()
+  try{
+   await Promise.all([a,b].map(p=>p.getByText('我来接力',{exact:true}).waitFor()))
+   await c.goto(origin+'/nest/10364?write=1#fixture-only')
+   await c.getByRole('heading',{name:'猫屋 10364'}).waitFor()
+   assert(!c.url().includes('#'))
+   assert.equal(await c.locator('.note').count(),0)
+   assert.equal(await c.evaluate(async()=>(await fetch('/api/state')).status),401)
+   await screenshot(c,'00-首次碰贴')
+   await c.getByRole('link',{name:'查其他猫屋'}).click()
+   await c.getByLabel('猫屋编号').fill('10365')
+   await click(c,'查看猫屋')
+   await c.getByRole('heading',{name:'猫屋 10365'}).waitFor()
+   await c.goto(origin+'/join#fixture-only')
+   assert.equal(await c.getByLabel('试拍邀请码').inputValue(),'fixture-only')
+   assert.equal(await c.evaluate(async()=>(await fetch('/api/state')).status),401)
+   const {pathToFileURL}=require('node:url')
+   await c.goto(pathToFileURL(path.join(dir,'手机试拍','10364-安卓写卡助手.html')).href)
+   const field=await c.locator('textarea').inputValue()
+   const publicURL=new URL(field)
+   assert.equal(publicURL.pathname,'/n/hw9m3q2ck6pv')
+   assert.equal(publicURL.search+publicURL.hash,'')
+   assert.equal(field,fs.readFileSync(path.join(dir,'手机试拍','写到Link地址栏-10364.txt'),'utf8').trim())
+   await click(c,'复制猫屋网址')
+   await c.getByRole('status').filter({hasText:/已复制|已选中/}).waitFor()
+   await a.waitForLoadState('load')
+   await screenshot(a,'01-猫箱入口')
+   await click(a,'我来接力')
+   assert.equal(await a.locator('.options button').count(),8)
+   await a.locator('#nick').fill('试拍邻居')
+   await a.locator('#memo').fill(note)
+   const fc=a.waitForEvent('filechooser')
+   await click(a,'＋ 添加照片')
+   await (await fc).setFiles(path.join(dir,'app','static','water.jpg'))
+   await a.getByText('更换照片').waitFor()
+   await screenshot(a,'02-打卡')
+   await click(a,'保存接力记录')
+   await a.getByText('接力完成').waitFor()
+   assert.equal(await a.locator('.earned b').textContent(),'+5')
+   await a.locator('.giftCat').evaluate(img=>img.decode())
+   await a.locator('.celebration .sheet').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)))
+   await screenshot(a,'03-礼盒')
+   await b.getByText(note,{exact:true}).first().waitFor({timeout:19000})
+   assert.equal(await b.locator('.bar .chip').textContent(),'0 积分')
+   const snap=b.locator('.note').filter({hasText:note}).locator('.snap')
+   await snap.evaluate(img=>img.decode())
+   await screenshot(b,'04-第二台手机')
+   await snap.click()
+   await b.locator('.sheet .big').evaluate(img=>img.decode())
+   await click(b,'关闭')
+   await click(a,'查看我的积分')
+   assert.equal(await a.locator('.score').first().textContent(),'5')
+   await click(b,'返回地图')
+   await click(b,'02 花样家园')
+   assert.equal(await b.getByText(note).count(),0)
+   await click(b,'查看爱心接力')
+   assert((await b.locator('h3').first().innerText()).includes('10365'))
+   await b.reload()
+   await b.getByText('我来接力',{exact:true}).waitFor()
+   assert.equal(await b.getByText(note).count(),0)
+   await b.goto(target,{waitUntil:'domcontentloaded'})
+   await b.getByText(note,{exact:true}).waitFor()
+   await click(b,'日历 · 1 条 ›')
+   await b.getByText(note,{exact:true}).waitFor()
+   await click(b,'返回接力')
+   await click(b,'▶ 猫咪故事')
+   await b.locator('video').waitFor()
+   await click(b,'关闭')
+   await click(b,'发起共建')
+   await b.getByText('认领任务').waitFor()
+   assert.deepEqual(errors,[])
+   console.log('PASS: desktop Chrome mobile emulation, isolated sessions, upload +5, automatic sync, protected photo, fresh visitor blocked, per-nest filtering, revisit and build')
+  }catch(error){
+   for(const [name,p] of [['A',a],['B',b],['C',c]]){if(name!=='C')console.log(name,(await p.locator('body').innerText()).slice(0,240));if(name!=='C')await p.screenshot({path:path.join(out,'error'+name+'.png')})}
+   throw error
+  }
+ }finally{await browser.close()}
+}
+
+run().catch(e=>{console.error(String(e.stack).replaceAll(target,'[trial]'));process.exitCode=1})

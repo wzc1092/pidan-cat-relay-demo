@@ -1,0 +1,9 @@
+<resources>
+  <style name="CatThemeBase" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">#FAF8EF</item><item name="android:fontFamily">sans</item>
+    <item name="android:colorAccent">#175341</item><item name="android:windowLightStatusBar">true</item>
+    <item name="android:statusBarColor">#FAF8EF</item>
+    <item name="android:navigationBarColor">#142F27</item>
+  </style>
+  <style name="CatTheme" parent="CatThemeBase"/>
+</resources>

@@ -1,0 +1,98 @@
+.hero.guide-hero { background-image:url(/static/guide/shade.webp); background-position:50% 54% }
+.guide-open {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  background:transparent; padding:9px 12px; margin-top:6px; color:#214f40;
+  text-align:left; font-size:15px; font-weight:500;
+}
+.guide-open > span:last-child { font-size:24px; line-height:1 }
+.guide-open img { width:64px; height:64px; object-fit:cover; border-radius:12px }
+.create .guide-open { padding:10px; background:#f6ebbc; border-radius:18px; margin:0 0 16px }
+.create .guide-open > span:first-of-type { flex:1 }
+.create .guide-open small { margin-top:3px; font-weight:400; color:#374f40; font-size:13px }
+body:has(#placement[open]) { overflow:hidden }
+#placement {
+  width:min(100%,460px); max-width:none; padding:0; border:none; border-radius:24px;
+  height:min(820px,96vh); height:min(820px,96dvh); max-height:none; margin:auto;
+  color:#13352c; background:#faf8ef; overscroll-behavior:contain; box-shadow:0 16px 55px #11291e30;
+}
+#placement[open] { display:flex; flex-direction:column }
+#placement::backdrop { background:rgba(15,36,30,.54) }
+#placement header, #placement footer { flex:none; padding:9px 21px; background:inherit; border:0 }
+#placement h2 { margin:0; font-size:17px; letter-spacing:.03em; outline:none }
+#placement header button {
+  background:transparent; font-size:14px; height:42px; font-weight:500;
+  padding:0 4px; width:auto; color:#426353
+}
+.guide-deck {
+  display:flex; flex:1; min-height:0; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none;
+}
+.guide-deck::-webkit-scrollbar, .guide-deck article::-webkit-scrollbar { display:none }
+.guide-deck article {
+  flex:0 0 100%; min-width:0; overflow-y:auto; scroll-snap-align:start; scroll-snap-stop:always;
+  padding:0 20px 12px; scrollbar-width:none
+}
+.guide-deck figure {
+  margin:0 0 24px; position:relative; border-radius:21px; overflow:hidden;
+  width:min(100%,42vh); width:min(100%,42dvh); aspect-ratio:1;
+  margin-inline:auto; background:#e4eddc
+}
+.guide-deck img { width:100%; height:100%; object-fit:cover; display:block; user-select:none; -webkit-user-drag:none }
+.guide-tag { display:flex; gap:12px; align-items:center; border-top:1px solid #dedcca; margin-top:16px; padding-top:13px }
+.guide-tag img { width:40%; height:auto; mix-blend-mode:multiply }
+.guide-deck .guide-tag p { font-size:14px; line-height:1.5; margin:0 }
+.guide-deck figcaption {
+  position:absolute; bottom:10px; right:11px; color:#fff; background:#13352ca6;
+  border-radius:20px; font-size:11px; padding:3px 8px
+}
+.guide-deck h3 { margin:0; font-size:clamp(21px,6.2vw,27px); line-height:1.4; letter-spacing:-.5px }
+.guide-deck p { margin:13px 0 0; color:#355849; line-height:1.72; font-size:16px }
+.guide-note {
+  background:#fff0b9; border-radius:4px 16px 16px 16px; margin-top:15px;
+  padding:13px 16px 8px; color:#143a2e
+}
+.guide-note p { margin:0; line-height:1.55; color:inherit; font-weight:600; font-size:15px }
+.note-links { display:flex; gap:16px; align-items:center; flex-wrap:wrap; row-gap:0 }
+#copy-note, .note-links a { width:auto; margin:0; display:flex; align-items:center; min-height:40px; padding:6px 0; font-size:14px; font-weight:700; color:#234b3c; background:none; text-decoration:underline; text-underline-offset:4px }
+.local-option, .local-banner { color:#13352c; border-radius:16px; background:#e6eddf; padding:14px 16px; margin:16px 0; font-size:15px }
+.local-option small, .local-banner small { margin-top:4px; color:#3a5948 }
+.local-option button { background:#fffef9; font-size:15px; margin-top:12px; padding:10px 8px }
+#local-result { font-size:14px; font-weight:600; margin:10px 0 0 }
+.local-banner a, .local-banner button { margin:0; font-size:14px; width:auto; border-radius:0; text-decoration:underline; text-underline-offset:4px; background:transparent; padding:8px 0 }
+.local-banner button { color:#804630; font-weight:400; font-size:13px; padding:5px 0 }
+.local-banner b { font-size:14px }
+.private-hint { text-align:center; margin-bottom:12px }
+.local-banner > div, #local-link { display:flex; gap:10px; align-items:center; justify-content:space-between }
+#local-link { font-weight:700; text-decoration:none; margin:12px 0 0; padding:10px 16px }
+#local-link span { font-size:21px }
+#placement footer { padding:0 21px max(16px,env(safe-area-inset-bottom)) }
+.guide-progress, .guide-controls, .guide-dots { display:flex; align-items:center }
+.guide-progress { justify-content:space-between; margin-bottom:7px; min-height:40px }
+.guide-dots { margin-left:-7px }
+.guide-dots button { display:grid; place-items:center; background:none; width:27px; height:40px; padding:0 }
+.guide-dots button::before { content:''; width:8px; height:8px; border-radius:10px; background:#b9c9bc }
+.guide-dots [aria-current=true]::before { background:#153c30; width:22px }
+.guide-counter { font-size:13px; color:#526959; font-variant-numeric:tabular-nums }
+.guide-controls { gap:12px }
+.guide-controls button { min-height:50px; padding:11px 15px }
+.guide-controls .guide-prev { background:#e4ebde; width:auto; flex:none }
+.guide-controls .guide-next { background:#ffce49; color:#14392e }
+@media(max-width:480px) {
+  #placement { margin:auto; border-radius:0; height:100vh; height:100dvh }
+  #placement header { padding-top:max(9px,env(safe-area-inset-top)) }
+}
+@media(max-height:735px) {
+  .guide-deck figure { width:min(100%,38vh); width:min(100%,38dvh); margin-bottom:14px }
+  .guide-deck p { line-height:1.55; font-size:15px; margin-top:8px }
+  .guide-note { margin-top:10px; padding:10px 12px 3px }
+  .guide-note p { margin:0; font-size:14px }
+  #placement footer { padding-bottom:max(8px,env(safe-area-inset-bottom)) }
+  #placement header { padding-block:4px }
+  .guide-progress { margin-bottom:0 }
+}
+@media(max-height:600px) {
+  .guide-deck figure { width:min(100%,34vh); width:min(100%,34dvh) }
+  .guide-deck article { padding-inline:16px }
+  .guide-deck p { font-size:14px }
+  .guide-controls button { min-height:42px; font-size:15px }
+}

@@ -1,0 +1,79 @@
+<button type="button" class="guide-open" aria-haspopup="dialog" aria-controls="placement">
+  {% if in_form %}<img src="/static/guide/shade.webp" alt="">{% endif %}
+  <span><strong>猫窝摆放指南</strong>
+    {% if in_form %}<small>重看五张插画，下载猫窝纸条。</small>{% endif %}
+  </span>
+  <span aria-hidden="true">›</span>
+</button>
+<dialog id="placement" aria-labelledby="guide-title" data-mode="{{ 'edit' if in_form and home else 'new' if in_form else 'browse' }}">
+  <header>
+    <h2 id="guide-title" tabindex="-1" autofocus>猫窝摆放指南</h2>
+    <button type="button" data-dismiss>{{ '继续填写' if in_form else '关闭指南' }}</button>
+  </header>
+  <div class="guide-deck" role="region" aria-roledescription="轮播图" aria-label="摆放场景" tabindex="0">
+    <article>
+      <figure>
+        <img src="/static/guide/note.webp" alt="志愿者把一张有人照料的纸条贴在猫窝侧面。" loading="lazy">
+        <figcaption>场景示意</figcaption>
+      </figure>
+      <h3>给泡沫箱贴张纸条</h3>
+      <p>猫不在时，泡沫箱很容易被当成空箱收走。把纸条贴在箱子侧面，用透明胶带封好四边。</p>
+      <div class="guide-note">
+        <p id="note-text">这是猫窝，有人照料，请勿清走。我们会定期来打扫，谢谢！</p>
+        <div class="note-links">
+          <button type="button" id="copy-note">复制纸条文字</button>
+          <a href="/static/guide/cat-note-a4.pdf" download="猫窝纸条-A4.pdf" target="_blank" rel="noopener">下载 A4 纸条</a>
+        </div>
+      </div>
+    </article>
+    <article>
+      <figure>
+        <img src="/static/guide/move.webp" alt="志愿者抱着猫窝离开垃圾分类点，走向绿篱。" loading="lazy">
+        <figcaption>场景示意</figcaption>
+      </figure>
+      <h3>离垃圾站远一点</h3>
+      <p>垃圾桶旁、旧纸箱堆边，经常有车来清运。就算贴了纸条，猫窝也容易被一起收走。</p>
+      <p>先问问物业或保洁师傅，附近哪块空地能放猫窝，又不挡路。</p>
+    </article>
+    <article>
+      <figure>
+        <img src="/static/guide/shade.webp" alt="一只橘猫沿着树荫下的空地，从猫窝走向绿篱。" loading="lazy">
+        <figcaption>场景示意</figcaption>
+      </figure>
+      <h3>蹲下来，看看猫往哪儿走</h3>
+      <p>找一处猫常去、午后还有树荫的地方。窝门朝着空地，猫受了惊，能跑进旁边的树丛。</p>
+      <p>如果猫一出门就是车道、停车位或遛狗的小路，换个位置。</p>
+    </article>
+    <article>
+      <figure>
+        <img src="/static/guide/rain.webp" alt="雨后小路上有积水，猫窝稳稳放在旁边干燥的高台上。" loading="lazy">
+        <figcaption>场景示意</figcaption>
+      </figure>
+      <h3>下雨时，水会流到哪儿？</h3>
+      <p>顺着地上的水痕找一块干地，避开落水管和草坪喷头。把窝垫高放平，轻按四角，看会不会晃。</p>
+      <p>下过第一场雨，再来摸摸窝底。要是湿了，及时换个干爽的地方。</p>
+    </article>
+    <article>
+      <figure>
+        <img src="/static/guide/door.webp" alt="用手轻推猫门，检查门扇能否顺畅开合。" loading="lazy">
+        <figcaption>场景示意</figcaption>
+      </figure>
+      <h3>从里面也推一次门</h3>
+      <p>让窝门背风。从里外各推一次，再轻推门扇一侧。松手后，门要能自己落回去。如果滑到一边卡住了，先修好再放。</p>
+      <aside class="guide-tag">
+        <img src="/static/guide/black-cat-nfc.png" alt="黑猫黄底横牌，写着 NFC 爱心接力，手机碰这里，看看谁来照顾过我。" loading="lazy">
+        <p>有 NFC 贴片的话，贴在门旁的箱壁上，别贴在会动的门扇上。</p>
+      </aside>
+    </article>
+  </div>
+  <footer>
+    <div class="guide-progress">
+      <div class="guide-dots" aria-label="选择场景"></div>
+      <span class="guide-counter" aria-live="polite" aria-atomic="true"></span>
+    </div>
+    <div class="guide-controls">
+      <button type="button" class="guide-prev">上一张</button>
+      <button type="button" class="guide-next">下一张</button>
+    </div>
+  </footer>
+</dialog>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="{{ 'same-origin' if mode in ('lookup','login') else 'no-referrer' }}"><title>楼下猫屋 · 爱心接力</title>
+{% if mode == 'lookup' %}
+<link rel="stylesheet" href="/static/placement.css?v=3">
+<script defer src="/static/resume.js"></script>
+<script defer src="/static/placement.js?v=2"></script>
+{% endif %}
+<link rel="stylesheet" href="/static/entry.css?v=4"><script defer src="/static/entry.js?v=4"></script></head>
+<body><main data-view="{{ mode }}" data-nest="{{ nest|default('') }}">
+<p class="brand">pidan <span>／ 爱心接力</span></p>
+{% if mode == 'lookup' %}
+<h1>楼下猫屋</h1>
+{% if request.args.get('draft') and member %}<p class="saved" role="status">已存为草稿。放好猫窝后，再回来补位置。</p>{% endif %}
+{% if not homes %}<div class="hero guide-hero" role="img" aria-label="橘猫从暖黄门的猫窝旁走过，箱壁上贴着黑猫 NFC 横牌。"><span>场景示意</span></div>{% endif %}
+<a class="button" href="/create">＋ 新建猫窝</a>
+<a id="local-link" class="local-banner" href="/create?resume=1" hidden>继续填写本机草稿 <span aria-hidden="true">›</span></a>
+{% with in_form=false %}{% include 'placement.html' %}{% endwith %}
+<form action="/" method="get" class="find"><input aria-label="猫屋编号" id="number" name="code" inputmode="numeric" maxlength="12" required placeholder="输入猫屋编号">
+<button>查看猫屋</button></form>
+{% if invalid %}<p role="alert">没有找到这个编号，请再看一眼贴纸。</p>{% endif %}
+{% if member %}
+{% for mine, heading in [(true, '我建的猫窝'), (false, '同组的猫窝')] %}
+{% for h in homes if h.mine == mine %}
+{% if loop.first %}<h2>{{ heading }}</h2>{% endif %}
+<a class="home" href="{{ '/nest/'+h.number if h.placed or h.archived else '/create?edit='+h.number }}">
+<img src="{{ h.photo }}" alt="" loading="lazy"><div><b>{{ h.title }}</b>
+<small>{{ '已停用 · 查看记录' if h.archived else h.area if h.placed else '草稿 · 继续填写' }}　#{{ h.number }}</small></div><span>›</span></a>
+{% endfor %}{% endfor %}
+<a href="/nest/10364">看看示例猫屋</a>
+{% if session.get('username') %}
+<form action="/leave" method="post" style="margin-top:24px"><small>已登录 · {{ session.username }}</small>
+  <button style="margin-top:8px;background:#dceadd">退出账号</button></form>
+{% else %}
+<a href="/login">给这台手机的记录设个账号</a>
+{% endif %}
+{% else %}
+<a href="/login">用安卓 App 的账号登录</a>
+<a href="/join?home=1">我有试拍邀请，查看同组猫窝</a>
+{% endif %}
+{% elif mode == 'guest' %}
+<div class="symbol" aria-hidden="true">⌂</div><h1>猫屋 {{ nest }}</h1>
+<p>这里是这只猫屋的照料手记。参加试拍的伙伴可以记下换水、添粮和清理的情况。</p>
+<a class="button" href="/login?nest={{ nest }}">账号登录</a>
+<a href="/join?nest={{ nest }}">我有试拍邀请</a><a href="/">查其他猫屋</a><a href="/create">新建猫窝</a>
+{% elif mode == 'login' %}
+<h1>登录爱心接力</h1>
+{% set demo = config.get('LOCAL_DEMO_ACCOUNT') %}
+{% if demo %}
+<p>本机体验 · 账号 {{ demo.username }}，密码 {{ demo.password }}。已为你填好，退出演示程序后资料会清除。</p>
+{% else %}
+<p>在 App 里注册过，直接用同一个账号登录。第一次来，请同时填写试拍邀请。</p>
+{% endif %}
+{% if member and not session.get('username') %}
+<p class="saved">注册新账号会保留这台手机上的记录。登录已有账号会切换身份，原来未绑定的记录将无法从这里找回。</p>
+{% endif %}
+<form method="post" style="margin-top:24px">
+  <label for="username">账号</label>
+  <input style="margin:5px 0 14px" id="username" name="username" {% if demo %}value="{{ demo.username }}"{% endif %} required maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="与安卓 App 共用">
+  <label for="password">密码</label>
+  <input style="margin:5px 0 14px" id="password" name="password" {% if demo %}value="{{ demo.password }}"{% endif %} type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="至少 8 个字符">
+  {% if not demo %}
+  <label for="join-code">试拍邀请 <small>仅注册时填写</small></label>
+  <input style="margin:5px 0 20px" type="password" name="invite" maxlength="80" id="join-code" autocomplete="off" placeholder="单独收到的邀请">
+  {% endif %}
+  {% if notice %}<p role="alert">{{ notice }}</p>{% endif %}
+  <button>{{ '进入体验' if demo else '登录或注册' }}</button>
+</form>
+<a href="{{ back }}">返回</a>
+{% else %}
+<h1>加入试拍</h1><p>输入负责人发给你的邀请，{{ '查看同组的猫窝。' if home else '打开猫屋 '+nest+' 的照料手记。' }}</p>
+<form id="join"><label for="inv">试拍邀请码</label><input type="password" id="inv" required maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button>加入并查看猫屋</button><p id="status" role="status"></p></form>
+<a href="{{ '/' if home else '/nest/'+nest }}">返回</a>
+{% endif %}</main></body></html>

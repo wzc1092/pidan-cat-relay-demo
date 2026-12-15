@@ -1,0 +1,65 @@
+*{margin:0;border:0;padding:0;box-sizing:border-box}
+body{font:16px/1.6 system-ui,'Microsoft YaHei',sans-serif;background:#e3e8df;color:#13352c}
+main{margin:auto;position:relative;overflow:hidden;width:min(100%,460px);height:100vh;height:100dvh;background:#faf8ef;padding-top:env(safe-area-inset-top)}
+img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+button{cursor:pointer;font:inherit;color:inherit;touch-action:manipulation}
+button:disabled{opacity:.6}
+button:focus-visible{outline:3px solid #cc8326}
+.intro{padding:14vh 28px}
+.intro b{font:bold 30px Arial;letter-spacing:-1.5px}
+.intro h1{margin:22px 0 10px}
+.intro button{margin-top:20px;border-radius:24px;padding:10px 24px;background:#ffce49}
+aside{position:fixed;z-index:20;bottom:17%;left:50%;width:max-content;max-width:88vw;transform:translateX(-50%);text-align:center;background:#10362e;color:#fff;padding:10px 17px;border-radius:16px;pointer-events:none}
+.board .bar{min-height:60px}
+.board .heading{margin:14px 21px}
+.board .dock{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.board .photo img{object-position:center 45%}
+.board .photo:has(.empty-photo){background:#e5ebde;display:grid;place-content:center;height:98px}
+.board .photo .empty-photo{position:static;font-size:15px;background:#fff}
+.board .form input,.board .form textarea{font-size:16px;cursor:text}
+.board .empty{padding:23px 21px;background:#f5edcc;border-radius:8px 18px 12px 14px;font-size:15px;line-height:1.8}
+.board .empty small{display:block;margin-top:5px}
+.board .note .snap{cursor:zoom-in;flex:none}
+.board .note p{white-space:pre-wrap;overflow-wrap:anywhere}
+.board .sheet .big{margin:16px auto;border-radius:12px;max-height:58vh;height:auto;object-fit:contain}
+.board .sheet video{margin-top:14px;width:100%;border-radius:14px}
+.board .card{background:#e6efde;border-radius:19px;padding:17px;margin:14px 0}
+.board .card p{margin:10px 0}
+.board .card button{margin:7px 8px 0 0}
+.board .refresh{background:#f2ead0;color:#34594a;margin-left:auto;padding:5px 10px;font-size:12px;border-radius:30px}
+.board .row small{overflow-wrap:anywhere}
+.board .bar strong{font-size:11px}
+.board .heading h1{font-size:28px}
+.board .photo .remove{left:10px;right:auto}
+@media(max-width:355px){.board .heading h1{font-size:24px}.board .options button{font-size:11px}.board .bar{gap:4px}.board .bar strong{font-size:10px}}
+@media(max-height:690px){.board .bar{min-height:45px}.board .heading{margin:7px 21px}.board .cat{height:116px}.board .dock{padding-top:6px}.board .ghost{padding:6px}}
+.writer{height:100%;overflow:auto;padding:34px 23px;color:#12392f;font-size:16px}
+.writer h1{font-size:29px;margin:28px 0 2px}
+.writer textarea{margin:20px 0 10px;resize:none;background:#fff;border:1px solid #bbd1c6;line-height:1.6;font-size:16px;width:100%;border-radius:14px;word-break:break-all;padding:12px;color:inherit}
+.writer button,.writer a{display:block;text-align:center;width:100%;padding:13px;background:#ffce49;font-size:16px;font-weight:bold;border-radius:26px;color:inherit;text-decoration:none}
+.writer a{background:#13352c;color:white;margin-top:22px}
+.writer ol{padding:15px 0 15px 23px}
+.writer li{margin:10px 0}
+.writer small{display:block;margin-top:10px;color:#386355}
+.writer p{font-size:14px;color:#496357}
+.board .cat{background:#d9e7d9}
+.board .note,.board .form{background:linear-gradient(#faf0cc,#faf0cc) center/92% 80% no-repeat}
+.board .note:has(.scrap),.board .form:has(.scrap){background:transparent}
+.board a{color:inherit;text-decoration:none}
+.board .homePhoto{height:auto;max-height:32vh;border-radius:17px;background:#e7ecdf;object-fit:contain}
+.board .homeTitle{margin-top:12px;overflow-wrap:anywhere}
+.board .homeText{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.board .tools{margin-top:13px;display:flex;gap:10px}
+.board .timeline{margin:20px 0}
+.board .tagUrl{width:100%;border:1px solid #9da793;font:15px system-ui;background:white;border-radius:10px;padding:12px;margin:16px 0}
+.board .sheet p{margin-top:12px}
+.board h3,.board .ledger,.board .where{overflow-wrap:anywhere}
+.board .heading .pill{white-space:nowrap}
+.board .family{padding:13px 16px;background:#e5eddf;border-radius:15px;margin:14px 0}
+.board .family>p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.board .family small{display:block;margin-top:6px}
+.board .family strong{font-size:14px}
+.board .tools{flex-wrap:wrap}
+.board .buildHero{height:auto;max-height:26vh;object-fit:cover;border-radius:16px;margin:12px 0}
+.board .buildLink{display:block;text-align:center}
+.board .archived{background:#efe8d6;border-radius:14px;padding:12px 15px;font-size:14px}
