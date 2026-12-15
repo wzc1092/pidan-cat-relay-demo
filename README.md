@@ -23,6 +23,14 @@
 
 根目录 [VERSION](VERSION) 记录项目版本。Android 的构建号独立递增。发布时沿用同一个仓库和版本标签。公开源码不含实际部署数据库、私钥、账号清单或设备日志。
 
+## 实拍与四盘打印选择
+
+![快装猫箱一号实拍](mobile/android/assets/make/box.jpg)
+
+[下载完整制作包](https://github.com/wzc1092/pidan-cat-relay-demo/releases/download/v1.2.0/CatRelay-1.2.0-print.zip) · [查看安装附册](h5/public/guide.pdf) · [分盘说明](docs/PRINT.md)
+
+H3C 选第 1 盘黄门或第 2 盘黑白门，再印第 3 盘定位板和六颗十字钉。门用四颗，另两颗用于第 4 盘猫牌。X2D 黑白门沿用原双盘。需要旧版 STL 时可下载 [v1.1.0 制作包](https://github.com/wzc1092/pidan-cat-relay-demo/raw/v1.1.0/h5/public/kit.zip)。
+
 ## 离线网页和交互原型
 
 [**下载离线 HTML**](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay-Demo.html)　·　[**离线网页 ZIP**](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay-Demo.zip)　·　[**Figma 交互演示**](https://www.figma.com/proto/ARyxGKe2oOhiBNYRm3rhn4/Cat-Relay-Notes?node-id=0-2&page-id=0%3A1&starting-point-node-id=0%3A2&scaling=scale-down&content-scaling=fixed)　·　[设计画布](https://www.figma.com/design/ARyxGKe2oOhiBNYRm3rhn4/Cat-Relay-Notes)　·　[下载 .fig](https://github.com/wzc1092/pidan-cat-relay-demo/releases/latest/download/Cat-Relay.fig)
@@ -38,7 +46,7 @@
 1. 下载单个 HTML 直接用浏览器打开，或解压网页 ZIP 后打开「体验入口.html」。照片、头像、视频和制作资料已内嵌，体验主流程无需联网。
 2. 进入地图，点幸福家园，认识小橘和芝麻。向上滑动看邻居留下的便签，点日历选一天，查看当时的动作和照片。
 3. 点「我来接力」，选换水、清洁等八种动作之一，写一句话，添加照片后保存。戴墨镜的小橘会从礼盒里探出头。点弹窗中的「查看我的积分」，查看勋章、邻居评价和每笔积分，也可以摸摸猫。
-4. 在「发起共建」中认领任务，或下载 [门件 STL、开孔纸样及制作资料](h5/public/kit.zip)。[安装附册](h5/public/guide.pdf) 可单独查看。
+4. 在「发起共建」中认领任务，或下载 [门件 3MF、开孔纸样及制作资料](h5/public/kit.zip)。[安装附册](h5/public/guide.pdf) 可单独查看。
 
 这个活动提案用同一套视觉连接线下猫箱和线上接力。三处示意点位、24 个虚构昵称和 336 条动态样例用来演示跨日期的照护记录。猫咪档案展示发起人和更新人，暂不开放外部编辑。所有积分、等级及评价仅供演示。淘宝按钮打开 pidan 搜索页，抵扣只在本机试算。
 

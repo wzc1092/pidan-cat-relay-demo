@@ -403,7 +403,7 @@ public final class MainActivity extends Activity {
         }
         fileToSave=file;
         String[] from={"classic","warm","tag","outline","clearance","assembly","cat-note-a4"};
-        String[] as={"X2D-黑白门","H3C-暖黄门","黑猫横牌-72x36","42mm箱壁开孔纸样","六英寸净空圆卡","制作附册","猫窝纸条-A4"};
+        String[] as={"X2D-黑白门","H3C-向日葵黄与黑白门-四盘","H3C-扣盖横牌与六颗十字钉","42mm箱壁开孔纸样","六英寸净空圆卡","制作附册","猫窝纸条-A4"};
         String name=file.substring(file.indexOf('/')+1);
         for(int i=0;i<from.length;i++)if(name.startsWith(from[i]+"."))name=as[i]+name.substring(name.lastIndexOf('.'));
         Intent picker=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)

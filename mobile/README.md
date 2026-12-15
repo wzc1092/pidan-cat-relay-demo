@@ -48,6 +48,10 @@ python demo.py
 
 例子为 `./gradlew -Pedition=connected assembleDebug`。发布使用 `assembleRelease` 和维护者自己的签名流程。不要将签名文件、口令或后台登录凭证放入仓库。
 
+## 同步制作页
+
+模型和装配原稿统一放在 `mobile/android/assets/make/`。从仓库根目录先运行 `python mobile/build_kit.py`，再运行 `node build-demo.mjs`。前者生成网页的制作包、实拍图和附册，后者将它们内嵌到可离线打开的单文件网页。
+
 ## 验证
 
 - 从 `mobile` 执行 `powershell.exe -NoProfile -File check.ps1`。脚本会依次编译 Java 规则测试、运行控制器与会话模拟、连接本机 Flask 临时数据库做往返验证，再运行 Python 单元测试。加 `-Web` 可在本机 Playwright 和 Chrome 环境运行浏览器检查。可指定 `-Python` 传入已有 Python 路径。

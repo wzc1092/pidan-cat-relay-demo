@@ -7,7 +7,7 @@
 
 const bundle=window.pidanAssets
 const asset=name=>bundle?bundle[name]:name
-const root=document.querySelector('main'),online=false,photos=['courtyard','campus','tap','map','water','sesame','roll','milk'].map(n=>asset(n+'.jpg'))
+const root=document.querySelector('main'),online=false,photos=['courtyard','campus','tap','map','water','sesame','roll','milk','box'].map(n=>asset(n+'.jpg'))
 let store
 try {store=localStorage;store.pidanReady='1'} catch {store={}}
 const sid=store.pidanID||('id-'+Date.now()+'-'+Math.random().toString(36).slice(3));store.pidanID=sid
@@ -97,4 +97,3 @@ onpopstate=e=>{k=e.state?.k||0;which=e.state?.which||0;offset=0;draw(e.state?.i|
  if(online)try{({actions:records,claims}=await api('state'))}catch{draw(0);msg('无法读取记录');return}
  history.replaceState({i,k,which},'');draw(i)})()
 </script></html>
-

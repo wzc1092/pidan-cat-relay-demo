@@ -186,19 +186,19 @@ final class Screens {
             f[i]=field(col,tags[i],new String[]{"如 42","如 455","如 275"}[i],dimensions[i],5,1,s->dimensions[index]=s);
             f[i].setInputType(InputType.TYPE_CLASS_NUMBER|InputType.TYPE_NUMBER_FLAG_DECIMAL);
         }
-        TextView result=sub(c,"一号门框宽 194、高 214，配 40–42 毫米厚的平整箱壁。");
+        TextView result=sub(c,"一号门框宽 194、高 214 毫米。请先检查门框和箱壁是否贴合。");
         quiet(c,"看看能不能装",()-> {
             try {
                 float t=Float.parseFloat(f[0].getText().toString()),w=Float.parseFloat(f[1].getText().toString()),h=Float.parseFloat(f[2].getText().toString());
                 if(t<=0 || w<=0 || h<=0) throw new NumberFormatException();
                 if(w<194 || h<214)result.setText("这面墙放不下门框。换到更宽、更高的平面重新量。");
-                else if(t<40 || t>42)result.setText("不在一号固定钉的适配范围。先换箱，不要缩放门框来配。");
+                else if(t<40 || t>42)result.setText("超出本款门框的参考壁厚，请先实物比对，不要直接套用 42 毫米纸样。");
                 else result.setText("尺寸初筛合适。"+(t==42?"可先试贴 42 毫米纸样。":"请用打印定位板比对，纸样只按 42 毫米制作。")+"再检查门两边各有 175 毫米活动空间，四个钉位都落在完整箱壁上。");
             } catch(NumberFormatException ex) { result.setText("请填完整的壁厚、平面宽和平面高，单位是毫米。"); }
         });
         LinearLayout parts=panel(p,12);
         line(parts,"02   备齐材料",19,INK,true,0);
-        String[] items={"干净、能盖紧的泡沫箱","猫门、四颗手拧钉和定位板","直尺、笔和带保护的开孔工具","透明胶带和纸条"};
+        String[] items={"干净、能盖紧的泡沫箱","猫门、定位板和四颗门钉","直尺、记号笔、小刀和剪刀","布基胶带或透明胶带、保暖材料和纸条"};
         for(int i=0;i<items.length;i++) {
             final int n=i;
             android.widget.CheckBox chk=new android.widget.CheckBox(a);
@@ -207,17 +207,17 @@ final class Screens {
             chk.setOnCheckedChangeListener((v,checked)->{if(checked)kit.add(n);else kit.remove(n);});
             a.add(parts,chk,4);
         }
-        sub(parts,"NFC 贴片和黑猫横牌可以之后再加。");
+        sub(parts,"选装猫牌时，再带上面盖、底板、两颗钉和一枚 NFC 贴片。");
         quiet(parts,"检查旧料盘或空白贴片",()->a.go(a::spoolGuide));
         LinearLayout print=panel(p,12);
         line(print,"03   选一款打印",19,INK,true,0);
         art(print,"make/box.jpg","一号猫门参考图",166,true,12);
-        paragraph(print,"第一盘印门框和门扇，第二盘印四颗钉和定位板。定位板可以重复用。");
-        sub(print,"两盘合计约 91 克、2 小时 56 分。按 0.4 毫米喷嘴、0.20 毫米层高估算，未计安装。");
-        quiet(print,"暖黄版  ·  H3C / PLA",()->a.export("make/warm.3mf"));
+        paragraph(print,"H3C 选第 1 盘黄门或第 2 盘黑白门，再印第 3 盘定位板和六颗十字钉。四颗装门，另两颗供第 4 盘猫牌使用。只装门时留两颗备用。");
+        sub(print,"按 0.4 毫米喷嘴、0.20 毫米层高估算，H3C 黄门套件约 93 克、2 小时 34 分，黑白约 91 克、2 小时 33 分。选印猫牌约 22 克、53 分。X2D 黑白款用原双盘和四颗配套钉，约 91 克、2 小时 56 分。安装另计。");
+        quiet(print,"黄门或黑白门  ·  H3C 四盘 / PLA",()->a.export("make/warm.3mf"));
         quiet(print,"黑白版  ·  X2D / PETG",()->a.export("make/classic.3mf"));
-        sub(print,"导出 3MF 后用 Bambu Studio 打开。保持原尺寸，按设备核对材料、颜色和两盘方向后切片。");
-        quiet(print,"选配  ·  黑猫 NFC 横牌",()->a.export("make/tag.3mf"));
+        sub(print,"导出 3MF 后用 Bambu Studio 打开。保持原尺寸，核对材料、颜色和盘号后切片。下方补件含猫牌和六颗十字钉，已印齐的不用重复印。");
+        quiet(print,"H3C 补件  ·  黑猫牌和六颗十字钉",()->a.export("make/tag.3mf"));
         LinearLayout install=panel(p,12);
         line(install,"04   装上猫门",19,INK,true,0);
         art(install,"guide/door.webp","手动检查猫门，场景插画",150,false,12);
@@ -225,14 +225,14 @@ final class Screens {
             LinearLayout body=a.page("开孔和安装",1,true);
             ImageView chart=new ImageView(a);
             chart.setAdjustViewBounds(true);
-            chart.setContentDescription("一号双盘清单、开孔安装六步、贴片位置和回访说明");
+            chart.setContentDescription("一号四盘清单、开孔安装、猫牌装配和十字钉试装");
             a.add(body,chart,0);
             a.load(chart,"make/assembly.jpg");
             quiet(body,"导出制作附册",()->a.export("make/assembly.pdf"));
         }));
         paragraph(install,"用定位板描内圈，标出四个钉位。用纸样时按原大打印，先量准 100 毫米标尺。");
         pair(install,"42 毫米纸样",()->a.export("make/outline.pdf"),"制作附册",()->a.export("make/assembly.pdf"));
-        paragraph(install,"取下模板，按附册开孔，保留四角。清净泡沫碎屑和毛刺。在同厚边料上试拧，再让门框贴平，对角轮流紧固。");
+        paragraph(install,"取下模板，按附册开孔，保留四角。清净泡沫碎屑和毛刺。H3C 十字钉先在同厚边料上试一颗。让四颗钉沿门框孔就位，门框对准箱壁，四角依次按牢。检查内侧没有露尖、松动或裂口。");
         paragraph(install,"内外各留至少 175 毫米。门推到两边都要能自己落回。猫还不敢推门时，先让它熟悉安全的敞口。");
         quiet(install,"导出 6 英寸通行圆卡",()->a.export("make/clearance.pdf"));
         head(p,"05   选个合适的位置");
@@ -275,7 +275,7 @@ final class Screens {
                 LinearLayout r=row(caption,12);
                 ImageView badge=new ImageView(a);badge.setAdjustViewBounds(true);badge.setContentDescription("新版黑猫 NFC 横牌");
                 a.load(badge,"guide/black-cat-nfc.png");cell(r,badge,4,0);
-                cell(r,a.text("贴在门旁固定的箱壁上，避开门框和会动的门扇。",14,MUTED,false),6,12);
+                cell(r,a.text("用另两颗钉把底板按牢在门旁的固定箱壁上，避开门框。放好已配对的贴片，扣上面盖前后各读一次，核对编号。",14,MUTED,false),6,12);
             }
         });
         surface(pager,SAGE,20);a.add(p,pager,12);a.add(p,caption,2);

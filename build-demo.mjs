@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const src='h5/public/'
 const assets={}
-for (const name of ['tap','map','campus','courtyard','home','school','water','sesame','roll','milk'].map(x=>x+'.jpg').concat(['story0.mp4','story1.mp4','story2.mp4','kit.zip','guide.pdf'])) {
+for (const name of ['tap','map','campus','courtyard','home','school','water','sesame','roll','milk','box'].map(x=>x+'.jpg').concat(['story0.mp4','story1.mp4','story2.mp4','kit.zip','guide.pdf'])) {
  const type={jpg:'image/jpeg',mp4:'video/mp4',pdf:'application/pdf',zip:'application/zip'}[name.split('.').pop()]
  assets[name]='data:'+type+';base64,'+readFileSync(src+name).toString('base64')
 }
